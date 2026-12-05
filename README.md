@@ -43,8 +43,30 @@ option instead of guessing, and an explanation of why.
 | [`backend/`](backend/) | FastAPI service, inference engine, analysis pipeline |
 | [`database/`](database/) | Reference schema |
 | [`ml/`](ml/) | Data pipelines, models, training, fusion, evaluation, bundle export |
+| [`.devcontainer/`](.devcontainer/) | GitHub Codespaces setup: runs the whole app in the cloud |
 | [`infra/`](infra/) | Dockerfiles and nginx config; [`docker-compose.yml`](docker-compose.yml) runs the stack |
-| [`scripts/`](scripts/) | API load test, demo-clip generator, Word report builder |
+| [`scripts/`](scripts/) | One-command setup and start (`setup.ps1` / `setup.sh`, `start.ps1` / `start.sh`), readiness check (`doctor.py`), model packaging, API load test, demo-clip generator, Word report builder |
+
+## Quick start on a new computer
+
+Have the trained model zip (`ramei-model-bundle.zip`, 9 MB)? Two commands set up and start everything —
+no dataset or retraining needed. Full guide: [Run on another computer](docs/RUN-ON-ANOTHER-COMPUTER.md).
+
+```powershell
+# Windows
+powershell -ExecutionPolicy Bypass -File scripts\setup.ps1 -BundleZip C:\path\to\ramei-model-bundle.zip
+powershell -ExecutionPolicy Bypass -File scripts\start.ps1
+```
+
+```bash
+# macOS / Linux
+bash scripts/setup.sh --bundle ~/Downloads/ramei-model-bundle.zip
+bash scripts/start.sh
+```
+
+Open http://localhost:5173 and sign in as `admin@ramei.local` (password in `backend/.dev-credentials`).
+`scripts/doctor.py` checks a computer and says what to fix. No installation possible? Run it in
+[GitHub Codespaces](docs/RUN-ON-ANOTHER-COMPUTER.md#option-c--github-codespaces-no-installation-runs-in-the-cloud).
 
 ## Run locally (Windows / macOS / Linux, no Docker needed)
 
