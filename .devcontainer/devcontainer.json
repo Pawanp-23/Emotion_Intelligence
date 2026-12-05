@@ -1,0 +1,28 @@
+{
+  "name": "RAMEI",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "20" },
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "hostRequirements": { "cpus": 4, "memory": "16gb", "storage": "32gb" },
+  "customizations": {
+    "codespaces": {
+      "repositories": {
+        "Pawanp-23/ramei-model": { "permissions": { "contents": "read" } }
+      },
+      "openFiles": [".devcontainer/README.md"]
+    }
+  },
+  "containerEnv": {
+    "INFERENCE_DEVICE": "cpu",
+    "HF_HUB_DISABLE_TELEMETRY": "1"
+  },
+  "forwardPorts": [5173],
+  "portsAttributes": {
+    "5173": { "label": "RAMEI app", "onAutoForward": "openBrowser" },
+    "8000": { "label": "RAMEI API", "onAutoForward": "silent" }
+  },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "postAttachCommand": "bash .devcontainer/start.sh"
+}
